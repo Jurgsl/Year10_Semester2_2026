@@ -1,7 +1,7 @@
 # Snake game demo
 # Author: Juergen Lier
 # Date: 02/12/2026
-# Ver: 1.1
+# Ver: 1.2
 
 # Importing packages to make the game work
 import turtle # Used to create the GUI
@@ -41,10 +41,18 @@ high_score = 0
 snake = turtle.Turtle()
 snake.speed()
 snake.shape("square")
-snake.color("green")
+snake.color("white")
 snake.penup()
 snake.goto(0, 0)
 snake.direction = "stop"
+
+# Food
+fruit = turtle.Turtle()
+fruit.speed(0)
+fruit.shape("square")
+fruit.color("green")
+fruit.penup()
+fruit.goto(60, 10)
 
 # Create the scoreboard at the top
 scoring_high = turtle.Turtle()
@@ -111,4 +119,7 @@ while True:
         screen.bgcolor("turquoise")
         scoring_high.goto(0,0)
         scoring_high.write(f"Game over \nYour Score is {score}", align="center", font=("Courier", 30, "bold"))
-        
+
+    time.sleep(delay)
+
+    
